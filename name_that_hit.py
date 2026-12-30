@@ -8,6 +8,11 @@ Put your Spotify app settings in a .env file next to this script:
     SPOTIPY_CLIENT_ID, SPOTIPY_CLIENT_SECRET, SPOTIPY_REDIRECT_URI
 
 The Spotify app must be open on your computer or phone before you play.
+
+AI use (CS50 citation): this file was written with the help of an AI assistant
+(Claude by Anthropic). Claude helped write and debug the .env loader, the title
+cleaning and difflib comparison, the fallback to my own Top 50 playlist and the
+fix for starting songs inside their playlist. The game idea and rules are mine.
 """
 
 import logging
