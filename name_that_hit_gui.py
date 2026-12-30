@@ -12,7 +12,8 @@ The Spotify, stage and answer-checking logic comes from name_that_hit.py.
 
 AI use: this whole file (the tkinter interface, timer, hints, clip replay,
 rounded widgets and demo mode) was written with the help of an AI assistant
-(Claude by Anthropic), following my instructions. name_that_hit.py is my own code.
+(Claude by Anthropic), following my instructions. name_that_hit.py was also
+written and debugged with Claude's help (see the comment at the top of that file).
 """
 
 import io
