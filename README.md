@@ -6,7 +6,7 @@
 
 Name That Song is a music guessing game written in Python. It picks 10 random songs from Spotify's "Top 50 - Global" playlist and plays a very short clip of each one through your own Spotify app. First you hear 1 second, then 3 seconds, then 5 seconds. The faster you guess the title, the more points you get: 5 points after the 1 second clip, 3 points after the 3 second clip and 1 point after the 5 second clip. If you can't guess it after all three clips, you get nothing and the answer is shown.
 
-<WHY YOU MADE THIS GAME, IN YOUR OWN WORDS: 2-3 sentences>
+I use Spotify a lot and I like trying to recognise a song from its first few notes, so I wanted to turn that into a game. I also wanted a project that works with a real online service, so I could learn how a Python program talks to an API.
 
 The game has two versions. The first one runs in the terminal. The second one opens a window with a cover screen, a blurred album cover, a timer and hints.
 
@@ -47,7 +47,9 @@ Song titles on Spotify are often messy, for example `Song Name (feat. Someone) -
 
 I wanted the whole project to be in Python, so the window version uses `tkinter` instead of a website with HTML and JavaScript. Playing a clip takes a few seconds, so in the window version the clip plays in a background thread. This way the window does not freeze while the music is playing.
 
-Short clips with decreasing points (5, 3, 1) reward players who recognise a song quickly. Hints cost a point each, so using one is a real choice and not a free answer, and a correct answer is never worth less than 1 point. <ADD ANY OTHER CHOICE YOU DEBATED>
+Short clips with decreasing points (5, 3, 1) reward players who recognise a song quickly. Hints cost a point each, so using one is a real choice and not a free answer, and a correct answer is never worth less than 1 point.
+
+The hardest problem was that my Spotify desktop app accepted the "play this song" command without any error but never actually played anything. After testing different ways of starting playback, I found that starting the same song inside its playlist (a `context_uri` with an `offset`) works every time, so `play_clip()` uses that method. I also decided not to let the game crash when Spotify refuses to share its official Top 50 playlist. Instead it falls back to a copy of the playlist in my own account. The downside is that this copy has to be updated by hand from time to time.
 
 Another choice was where to keep the Spotify keys. I put them in a `.env` file that is ignored by Git, so they never end up on GitHub.
 
@@ -63,7 +65,7 @@ To try the screens without Spotify: `python name_that_hit_gui.py --demo`
 
 ## Use of AI
 
-CS50 allows AI tools for the final project as long as they are cited. I wrote `name_that_hit.py` myself. The window version, `name_that_hit_gui.py`, was written with the help of an AI assistant (Claude by Anthropic) based on my instructions: I asked for the cover screen, the blurred album cover, the timer, the hints and the replay button, and tested and changed it until it worked the way I wanted. This is also noted in a comment at the top of that file. The AI also helped me with a first draft of this README.
+CS50 allows AI tools for the final project as long as they are cited. I used an AI assistant (Claude by Anthropic) throughout this project. The game idea and its rules (1, 3 and 5 second clips, 5/3/1 points, songs only from the Top 50) are mine. For `name_that_hit.py`, Claude helped me write and debug the code: the `.env` loader, the title cleaning and `difflib` comparison, the fallback to my own Top 50 playlist and the fix for playing songs inside their playlist, which we found by testing together on my computer. The window version, `name_that_hit_gui.py`, was also written with Claude's help based on my instructions: I asked for the cover screen, the blurred album cover, the timer, the hints and the replay button, and tested and changed it until it worked the way I wanted. Claude also helped me write this README. This is noted in comments at the top of both Python files as well.
 
 **Name:** Berk Kalfaoğlu
 **GitHub:** Berkoc55
