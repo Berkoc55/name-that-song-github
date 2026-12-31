@@ -1,6 +1,6 @@
 # Name That Song
 
-#### Video Demo: <(https://youtu.be/BZmYCisaZa0)>
+#### Video Demo: https://youtu.be/BZmYCisaZa0
 
 #### Description:
 
